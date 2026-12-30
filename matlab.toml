@@ -1,0 +1,39 @@
+name = "Simple Log Toolbox"
+
+[folders]
+path = [
+    "toolbox",
+]
+
+[project]
+summary = "A simple, comprehensive and flexible logging system for MATLAB applications that provides structured logging with multiple severity levels, real-time UI monitoring, and event-driven architecture."
+
+[project.labels."Toolbox - Toolbox1"]
+"Getting Started Guide" = [
+]
+"Toolbox Image File" = [
+]
+"App Gallery File" = [
+]
+
+[[package]]
+supported-platforms = [
+    "windows",
+    "linux",
+    "macos",
+    "matlabonline",
+]
+release-compatibility = ">=24.2.*"
+use-license-bsd = false
+output-folder = "release"
+output-file-name = "matlab-simple-log.mltbx"
+provider.organization = "Sapienza University"
+provider.name = "Gaspare Galati"
+provider.email = "gaspare.galati@uniroma1.it"
+name = "SimpleLogToolbox"
+description = "A comprehensive and flexible logging system for MATLAB applications that provides structured logging with multiple severity levels, real-time UI monitoring, and event-driven architecture"
+display-name = "Simple Log Toolbox"
+summary = "Logging toolbox for MATLAB"
+package-root = "toolbox"
+version = "1.0.0"
+id = "f9ca4b75-8906-43a9-b98c-ff02b79e1235"
