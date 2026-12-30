@@ -49,6 +49,13 @@ function error (args, options)
 		options.ThrowError(1,1) logical = true
 	end
 
+	% Special case: you specified an MException as the first positional
+	% argument. In this case we convert the exception into a meaningful
+	% error message
+	if isa(args{1}, 'MException')
+		args = {errparse(args{:})};
+	end
+
     % Log the error message using the current logger at Error level
     % This ensures the error is recorded even if exception throwing is disabled
 	logAtLevel(log.logger.Current, log.level.Error, args{:});
@@ -59,5 +66,28 @@ function error (args, options)
         % Use throwAsCaller to preserve the original call stack location
         % This makes debugging easier by pointing to the actual error location
 		throwAsCaller(MException('log:error', args{:}));
+	end
+end
+
+function str = errparse (err, varargin)
+	str = strings(1, length(err.stack)-1);
+	str(1) = err.message;
+	for i=1:length(err.stack)-2
+		str(i+1) = sprintf('In: %s at line %d', parseMatlabFileName(err.stack(i).file), err.stack(i).line);
+	end
+	if nargin > 1
+		str = [string(sprintf(varargin{:})), str];
+	end	
+	str = join(str, newline);
+end
+
+function name = parseMatlabFileName (file)
+	[p, f] = fileparts(string(file));
+	p = split(p, filesep);
+	j = find(startsWith(p, "+"), 1);
+	if isempty(j)
+		name = f;
+	else
+		name = join([extractAfter(p(j:end), 1); f], ".");
 	end
 end

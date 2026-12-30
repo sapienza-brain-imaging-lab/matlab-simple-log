@@ -53,7 +53,7 @@ classdef event < event.EventData
             
 			arguments
                 % Validate that message is a scalar log.message instance
-				message(1,1)	log.message
+				message	log.message {mustBeScalarOrEmpty}
 			end
 
             % Store the message as immutable property

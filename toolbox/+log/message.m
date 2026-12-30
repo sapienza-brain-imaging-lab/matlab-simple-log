@@ -193,6 +193,10 @@ classdef message < mixin.comparable
             print(arg.Logger, this);
         end
 
+		function disp (this)
+			print(this);
+		end
+		
         function save(this, fileName, arg)
             % SAVE Write messages to file
             % Saves the formatted message(s) to a text file using the

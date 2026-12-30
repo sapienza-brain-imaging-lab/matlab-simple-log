@@ -1,6 +1,9 @@
 # Release files
 release/
 
+# Build cache
+.buildtool/
+
 # Autosave files
 *.asv
 *.m~

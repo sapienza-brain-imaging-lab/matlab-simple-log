@@ -23,7 +23,7 @@ classdef (Abstract) component < matlab.ui.componentcontainer.ComponentContainer
 		ShowTime(1,1)	string {mustBeMember(ShowTime,["none","compact","full"])} = "compact"
 	end
 
-	% Read-only dependent property for the currently selected message
+	% Currently selected message
 	properties (Access = public, Dependent)
 		% Currently selected log message (empty if none selected)
 		SelectedMessage	log.message {mustBeScalarOrEmpty}
@@ -74,7 +74,7 @@ classdef (Abstract) component < matlab.ui.componentcontainer.ComponentContainer
 
 			if isempty(selectedRow)
 				% Clear selection if message not found or empty
-				if ~isempty(this.SelectedMessage)
+				if ~isempty(this.selectedMessage)
 					this.selectedMessage = log.message.empty;
 					this.logTable.Selection = [];
 					notify(this, 'MessageSelected', log.event(this.selectedMessage));
